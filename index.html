@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8D%BF%3C/text%3E%3C/svg%3E">
+<title>Aravind’s Cinelog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="head"><h1 id="title">Aravind’s Cinelog</h1><button class="btn" id="toggle" type="button">Add movie</button></div>
+<div class="sub" id="bstat" style="margin-top:8px"></div>
+
+<div class="bar">
+  <input type="search" id="q" placeholder="Search movies…">
+  <button class="btn ghost sm" id="export">↑ Export</button>
+  <button class="btn ghost sm" id="import">↓ Import</button>
+  <input type="file" id="importfile" accept=".json,application/json" style="display:none">
+</div>
+
+<div class="wf">
+  <div class="dd" id="fdd" style="flex:1;min-width:0"><button type="button" class="ddb" id="fbtn">Any month</button><div class="ddl" id="flist" hidden></div><input type="hidden" id="fmonth"></div>
+  <input id="fyear" type="number" min="1900" max="2100" placeholder="Any year" aria-label="Filter by year watched">
+  <button class="btn ghost" id="fclear" type="button">Clear</button>
+</div>
+
+<form id="form">
+  <div class="full"><label for="name">Movie name</label><input id="name" required maxlength="120" placeholder="e.g. Inception"></div>
+  <div><label for="year">Release year</label><input id="year" type="number" min="1888" max="2100" placeholder="2010"></div>
+  <div><label for="photo">Photo / poster</label><input id="photo" type="file" accept="image/*"></div>
+  <div class="full"><label for="wmonth">Watched on (month &amp; year)</label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="dd" id="wdd"><button type="button" class="ddb" id="wbtn">Month</button><div class="ddl" id="wlist" hidden></div><input type="hidden" id="wmonth"></div>
+      <input id="wyear" type="number" min="1900" max="2100" placeholder="Year">
+    </div>
+  </div>
+  <div class="full"><label>Watched in</label>
+    <div class="wtoggle" id="wwhere"><button type="button" data-w="theatre"></button><button type="button" data-w="ott"></button></div>
+  </div>
+  <div class="full"><img class="prev" id="prev" alt="Poster preview"></div>
+  <div class="full"><label>Verdict</label>
+    <div class="verdicts" id="verdicts">
+      <button type="button" data-v="poor">Bad</button>
+      <button type="button" data-v="average">Average</button>
+      <button type="button" data-v="above-average">Above avg</button>
+      <button type="button" data-v="good">Good</button>
+      <button type="button" data-v="great">Great</button>
+    </div>
+  </div>
+  <div class="full" id="msg" style="display:none;color:var(--poor);font:14px system-ui,sans-serif"></div>
+  <div class="full" id="actions" style="display:flex;flex-direction:column;align-items:center;gap:8px">
+    <button class="btn" type="submit" id="save">Save movie</button>
+    <button class="btn ghost" type="button" id="cancel">Cancel</button>
+  </div>
+  <div class="full" id="confirm" style="display:none;gap:10px;align-items:center;flex-wrap:wrap">
+    <span id="ctext" style="flex:1;min-width:180px;font:15px system-ui,sans-serif"></span>
+    <button class="btn" type="button" id="yes">Yes, save</button>
+    <button class="btn ghost" type="button" id="no">Go back</button>
+  </div>
+</form>
+
+<div id="fcount"></div>
+
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</main>
+<div class="ov" id="detail" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dname">
+    <button class="x" id="dclose" aria-label="Close">×</button>
+    <img id="dimg" alt="">
+    <div id="dph">🎞️</div>
+    <h2 id="dname"></h2>
+    <div id="dmeta"></div>
+    <span id="dvenue"></span><span class="badge" id="dbadge"></span>
+    <div id="dadded"></div>
+    <div id="dbtns" style="display:flex;gap:8px;justify-content:center">
+      <button class="btn ghost" id="dedit">Edit movie</button>
+      <button class="btn ghost" id="ddel" style="color:var(--poor)">Delete</button>
+    </div>
+    <div id="dconf" style="display:none;font:14px system-ui,sans-serif">
+      <div id="dtext" style="margin-bottom:10px">Delete this movie permanently?</div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <button class="btn" id="dyes" style="background:#b91c1c">Yes, delete</button>
+        <button class="btn ghost" id="dno">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
